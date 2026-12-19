@@ -1,0 +1,585 @@
+%PDF-1.4
+%âãÏÓ
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [5 0 R 7 0 R 9 0 R 11 0 R 13 0 R] /Count 5 >>
+endobj
+3 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>
+endobj
+4 0 obj
+<< /Length 2365 >>
+stream
+BT
+/F1 10 Tf
+12 TL
+50 800 Td
+(Manual de instalación — ICFES Coach AI V3) Tj
+T*
+() Tj
+T*
+(Versión: 3.0.0 · Alcance: frontend estático + Supabase + Gemini + Telegram.) Tj
+T*
+() Tj
+T*
+(> Herramienta independiente. No es un producto oficial del ICFES. No use puntajes ICFES: los) Tj
+T*
+(resultados son porcentajes de aciertos de prácticas propias.) Tj
+T*
+() Tj
+T*
+(1. Requisitos) Tj
+T*
+() Tj
+T*
+(- Node.js 20 o superior para pruebas y generación del banco.) Tj
+T*
+(- Cuenta de Supabase con Auth, PostgreSQL y Edge Functions.) Tj
+T*
+(- Cuenta de Google AI Studio para la clave de Gemini.) Tj
+T*
+(- Bot de Telegram creado con BotFather.) Tj
+T*
+(- Para recordatorios automáticos: extensiones pg_cron, pg_net y vault en Supabase.) Tj
+T*
+(- Para chequeo de Edge Functions: Deno 2 o superior \(opcional pero recomendado\).) Tj
+T*
+() Tj
+T*
+(Nunca publique GEMINI_API_KEY, TELEGRAM_BOT_TOKEN, CRON_SECRET, SUPABASE_SERVICE_ROLE_KEY ni) Tj
+T*
+(contraseñas reales en GitHub, config.js ni este manual.) Tj
+T*
+() Tj
+T*
+(2. Modo demostración \(sin credenciales\)) Tj
+T*
+() Tj
+T*
+(1. Copie esta carpeta a un servidor estático.) Tj
+T*
+(2. Ejecute:) Tj
+T*
+() Tj
+T*
+(bash) Tj
+T*
+(npm test) Tj
+T*
+(python -m http.server 8000) Tj
+T*
+() Tj
+T*
+() Tj
+T*
+(3. Abra http://localhost:8000.) Tj
+T*
+(4. Usuarios: jero@demo.co / jero123, gina@demo.co / gina123, jose@demo.co / jose123.) Tj
+T*
+() Tj
+T*
+(Cada usuario guarda su información por separado. El panel de Telegram indica que las) Tj
+T*
+(notificaciones reales requieren Supabase y no envía nada.) Tj
+T*
+() Tj
+T*
+(3. Base de datos) Tj
+T*
+() Tj
+T*
+(En Supabase SQL Editor, ejecute en este orden:) Tj
+T*
+() Tj
+T*
+(1. supabase/schema.sql \(puede ejecutarse dos veces\).) Tj
+T*
+(2. supabase/seed_questions.sql.) Tj
+T*
+(3. supabase/migrations/20261214_telegram_v3.sql.) Tj
+T*
+() Tj
+T*
+(Si usa un proyecto ya instalado con V2, ejecute únicamente la migración V3, pero conserve las) Tj
+T*
+(dos ejecuciones del esquema si va a repetir pruebas locales desde cero.) Tj
+T*
+() Tj
+T*
+(Comprobación rápida:) Tj
+T*
+() Tj
+T*
+(sql) Tj
+T*
+(select tablename from pg_tables) Tj
+T*
+(where schemaname = 'public' and tablename like 'telegram_%') Tj
+T*
+(order by tablename;) Tj
+T*
+() Tj
+T*
+() Tj
+T*
+(Debe listar telegram_prefs, telegram_link_codes, telegram_links, telegram_notifications y) Tj
+T*
+(telegram_updates.) Tj
+T*
+() Tj
+T*
+(4. Usuarios y permisos) Tj
+T*
+ET
+endstream
+endobj
+5 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 842] /Resources << /Font << /F1 3 0 R >> >> /Contents 4 0 R >>
+endobj
+6 0 obj
+<< /Length 2466 >>
+stream
+BT
+/F1 10 Tf
+12 TL
+50 800 Td
+() Tj
+T*
+(1. En Authentication > Providers, habilite Email.) Tj
+T*
+(2. En Authentication > URL Configuration, agregue como redirect URL:) Tj
+T*
+(   https://<USUARIO>.github.io/<REPOSITORIO>/) Tj
+T*
+(3. Cree el usuario administrador desde Authentication.) Tj
+T*
+(4. Asigne el rol en SQL \(solo una vez por correo\):) Tj
+T*
+() Tj
+T*
+(sql) Tj
+T*
+(update public.profiles set role = 'admin' where email = 'admin@ejemplo.com';) Tj
+T*
+() Tj
+T*
+() Tj
+T*
+(5. Para el grupo familiar V2, mantenga los correos en public.family_emails. El grupo es solo) Tj
+T*
+(lectura; nadie puede auto-asignarse.) Tj
+T*
+() Tj
+T*
+(5. Secretos de Edge Functions) Tj
+T*
+() Tj
+T*
+(Ejecute en local con Supabase CLI, o configure cada secreto en Dashboard > Project Settings >) Tj
+T*
+(Edge Functions > Secrets:) Tj
+T*
+() Tj
+T*
+(bash) Tj
+T*
+(supabase secrets set SUPABASE_URL=https://<REF>.supabase.co) Tj
+T*
+(supabase secrets set SUPABASE_ANON_KEY=<ANON_KEY>) Tj
+T*
+(supabase secrets set SUPABASE_SERVICE_ROLE_KEY=<SERVICE_ROLE_KEY>) Tj
+T*
+() Tj
+T*
+(supabase secrets set GEMINI_API_KEY=<GEMINI_API_KEY>) Tj
+T*
+(supabase secrets set GEMINI_MODEL=gemini-2.5-flash,gemini-2.5-flash-lite) Tj
+T*
+(supabase secrets set ALLOWED_ORIGIN=https://<USUARIO>.github.io) Tj
+T*
+() Tj
+T*
+(supabase secrets set TELEGRAM_BOT_TOKEN=<TOKEN_DE_BOTFATHER>) Tj
+T*
+(supabase secrets set TELEGRAM_WEBHOOK_SECRET=<SECRETO_LARGO_ALEATORIO>) Tj
+T*
+(supabase secrets set CRON_SECRET=<OTRO_SECRETO_LARGO_ALEATORIO>) Tj
+T*
+() Tj
+T*
+() Tj
+T*
+(Use secretos distintos y aleatorios. ALLOWED_ORIGIN debe ser exactamente el origen del sitio) Tj
+T*
+(\(sin barra final\). En local puede usar http://localhost:8000.) Tj
+T*
+() Tj
+T*
+(La plantilla supabase/.env.example documenta los nombres, pero no debe subirse con valores) Tj
+T*
+(reales.) Tj
+T*
+() Tj
+T*
+(6. Despliegue de Edge Functions) Tj
+T*
+() Tj
+T*
+(Despliegue las tres funciones:) Tj
+T*
+() Tj
+T*
+(bash) Tj
+T*
+(supabase functions deploy ai-coach) Tj
+T*
+(supabase functions deploy telegram-webhook) Tj
+T*
+(supabase functions deploy telegram-notify) Tj
+T*
+() Tj
+T*
+() Tj
+T*
+(Si la CLI solicita un deno.json, use el incluido en supabase/functions/deno.json. No suba) Tj
+T*
+(node_modules generado por Deno.) Tj
+T*
+() Tj
+T*
+(Comprobación local opcional:) Tj
+T*
+() Tj
+T*
+(bash) Tj
+T*
+(deno check --config supabase/functions/deno.json \\) Tj
+T*
+(  supabase/functions/telegram-webhook/index.ts \\) Tj
+T*
+(  supabase/functions/telegram-notify/index.ts \\) Tj
+T*
+ET
+endstream
+endobj
+7 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 842] /Resources << /Font << /F1 3 0 R >> >> /Contents 6 0 R >>
+endobj
+8 0 obj
+<< /Length 2276 >>
+stream
+BT
+/F1 10 Tf
+12 TL
+50 800 Td
+(  supabase/functions/ai-coach/index.ts) Tj
+T*
+() Tj
+T*
+() Tj
+T*
+(7. Bot de Telegram) Tj
+T*
+() Tj
+T*
+(1. En BotFather: /newbot, copie el token y el usuario \(sin @\).) Tj
+T*
+(2. En config.js, rellene telegramBotUsername con ese usuario.) Tj
+T*
+(3. Desactive privacy mode con /setprivacy si quiere que el bot reciba comandos en grupos; para) Tj
+T*
+(uso privado no es necesario.) Tj
+T*
+(4. Registre el webhook:) Tj
+T*
+() Tj
+T*
+(bash) Tj
+T*
+(curl -X POST "https://api.telegram.org/bot<TOKEN_DE_BOTFATHER>/setWebhook" \\) Tj
+T*
+(  -d "url=https://<REF>.supabase.co/functions/v1/telegram-webhook" \\) Tj
+T*
+(  -d "secret_token=<TELEGRAM_WEBHOOK_SECRET>") Tj
+T*
+() Tj
+T*
+() Tj
+T*
+(5. Compruebe:) Tj
+T*
+() Tj
+T*
+(bash) Tj
+T*
+(curl "https://api.telegram.org/bot<TOKEN_DE_BOTFATHER>/getWebhookInfo") Tj
+T*
+() Tj
+T*
+() Tj
+T*
+(El campo url debe apuntar a telegram-webhook y has_custom_certificate debe ser false.) Tj
+T*
+() Tj
+T*
+(8. Vinculación desde la aplicación) Tj
+T*
+() Tj
+T*
+(1. Inicie sesión como estudiante.) Tj
+T*
+(2. En el panel «Notificaciones de Telegram», active las preferencias deseadas y guarde.) Tj
+T*
+(3. Pulse «Generar código de vinculación».) Tj
+T*
+(4. En un chat privado con el bot, envíe el código de 12 caracteres.) Tj
+T*
+(5. El bot confirma la vinculación; el panel mostrará el chat enmascarado.) Tj
+T*
+(6. Pulse «Enviar mensaje de prueba».) Tj
+T*
+() Tj
+T*
+(El código expira en 15 minutos, es de un solo uso y se guarda como hash. El bot nunca muestra el) Tj
+T*
+(chat_id completo en la aplicación.) Tj
+T*
+() Tj
+T*
+(9. Recordatorios programados) Tj
+T*
+() Tj
+T*
+(El mismo CRON_SECRET debe existir como secreto de Edge Function y como secreto de Vault:) Tj
+T*
+() Tj
+T*
+(sql) Tj
+T*
+(select vault.create_secret\('<CRON_SECRET>', 'icfes_cron_secret'\);) Tj
+T*
+() Tj
+T*
+(select public.telegram_setup_cron\() Tj
+T*
+(  'https://<REF>.supabase.co/functions/v1/telegram-notify') Tj
+T*
+(\);) Tj
+T*
+() Tj
+T*
+() Tj
+T*
+(Esto crea:) Tj
+T*
+() Tj
+T*
+(- icfes-telegram-enqueue: cada 5 minutos, calcula daily/inactividad/semanal en America/Bogota.) Tj
+T*
+(- icfes-telegram-dispatch: cada 2 minutos, envía la cola pendiente con x-cron-secret.) Tj
+T*
+() Tj
+T*
+(Para detenerlos:) Tj
+T*
+() Tj
+T*
+(sql) Tj
+T*
+(select public.telegram_remove_cron\(\);) Tj
+T*
+ET
+endstream
+endobj
+9 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 842] /Resources << /Font << /F1 3 0 R >> >> /Contents 8 0 R >>
+endobj
+10 0 obj
+<< /Length 2582 >>
+stream
+BT
+/F1 10 Tf
+12 TL
+50 800 Td
+() Tj
+T*
+() Tj
+T*
+(La notificación al terminar una práctica se encola mediante trigger de PostgreSQL; no depende de) Tj
+T*
+(que la pestaña siga abierta.) Tj
+T*
+() Tj
+T*
+(10. Configuración del frontend) Tj
+T*
+() Tj
+T*
+(config.js es público:) Tj
+T*
+() Tj
+T*
+(js) Tj
+T*
+(export const CONFIG = {) Tj
+T*
+(  supabaseUrl: "https://<REF>.supabase.co",) Tj
+T*
+(  supabaseAnonKey: "<ANON_KEY>",) Tj
+T*
+(  telegramBotUsername: "<USUARIO_DEL_BOT>",) Tj
+T*
+(  version: "v3",) Tj
+T*
+(};) Tj
+T*
+() Tj
+T*
+() Tj
+T*
+(La clave anon es pública y está protegida por RLS. Nunca coloque allí SERVICE_ROLE_KEY,) Tj
+T*
+(TELEGRAM_BOT_TOKEN, GEMINI_API_KEY ni CRON_SECRET.) Tj
+T*
+() Tj
+T*
+(Para GitHub Pages: Settings > Pages > Source main / root \(o el directorio publicado\). Después) Tj
+T*
+(confirme que ALLOWED_ORIGIN coincide con el dominio resultante.) Tj
+T*
+() Tj
+T*
+(11. Pruebas y comprobaciones) Tj
+T*
+() Tj
+T*
+(bash) Tj
+T*
+(npm test) Tj
+T*
+(python tests/sql/04_telegram_security.py) Tj
+T*
+() Tj
+T*
+() Tj
+T*
+(Resultado esperado: 34 pruebas Node y 8 verificaciones SQL estáticas.) Tj
+T*
+() Tj
+T*
+(Comprobaciones manuales obligatorias antes de usar con estudiantes:) Tj
+T*
+() Tj
+T*
+(1. Demo: iniciar, responder, entregar y recargar; el resultado debe conservarse.) Tj
+T*
+(2. Segundo usuario demo: no debe ver los intentos del primero.) Tj
+T*
+(3. Nube: terminar una práctica y ver el mensaje en Telegram en menos de 2 minutos.) Tj
+T*
+(4. Enviar el códigoExpirado o usado: el bot debe rechazarlo.) Tj
+T*
+(5. Generar tres pruebas en una hora: la cuarta debe rechazarse.) Tj
+T*
+(6. Superar 20 consultas de IA en un día: debe mostrar límite.) Tj
+T*
+(7. Dejar ALLOWED_ORIGIN mal configurado: la petition desde el sitio debe fallar con origen no) Tj
+T*
+(permitido.) Tj
+T*
+(8. Revisar telegram_notifications: no debe haber idempotencias duplicadas.) Tj
+T*
+() Tj
+T*
+(12. Solución de problemas) Tj
+T*
+() Tj
+T*
+(| Síntoma | Causa probable | Acción |) Tj
+T*
+(|---|---|---|) Tj
+T*
+(| «TELEGRAM_BOT_TOKEN no está configurado» | Falta el secreto | Configurar y redesplegar) Tj
+T*
+(telegram-notify |) Tj
+T*
+(| «No autorizado» en el webhook | secret_token distinto | Repetir setWebhook con el mismo valor) Tj
+T*
+(|) Tj
+T*
+(| El bot no responde /start | Webhook mal registrado o privacy mode | Revisar getWebhookInfo y) Tj
+T*
+(/setprivacy |) Tj
+T*
+(| Mensajes quedan en pending | Falta CRON_SECRET o cron | Verificar Vault, secreto y cron.job |) Tj
+T*
+(| «No hay suficientes datos» en resumen | Menos de 4 preguntas o ninguna práctica semanal |) Tj
+T*
+(Practicar más; es esperado |) Tj
+T*
+ET
+endstream
+endobj
+11 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 842] /Resources << /Font << /F1 3 0 R >> >> /Contents 10 0 R >>
+endobj
+12 0 obj
+<< /Length 802 >>
+stream
+BT
+/F1 10 Tf
+12 TL
+50 800 Td
+(| IA devuelve error de cuota | Cuota de Google | Revisar Google AI Studio o cambiar GEMINI_MODEL) Tj
+T*
+(|) Tj
+T*
+(| Origen no permitido | ALLOWED_ORIGIN incompleto | Poner el origen exacto, sin barra final |) Tj
+T*
+() Tj
+T*
+(13. Limitaciones conocidas) Tj
+T*
+() Tj
+T*
+(- Banco de 40 preguntas originales; ampliar con revisión docente.) Tj
+T*
+(- Simulacro completo en un solo bloque y estructura histórica.) Tj
+T*
+(- Sin pantalla legal de privacidad/consentimiento ni borrado de cuenta desde la UI.) Tj
+T*
+(- Sin cifrado de extremo a extremo en Telegram: use un chat privado.) Tj
+T*
+(- Los resúmenes semanales usan datos reales; si faltan, lo indican en lugar de estimar.) Tj
+T*
+(- Integración real requiere credenciales propias: este paquete no incluye ninguna.) Tj
+T*
+ET
+endstream
+endobj
+13 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 842] /Resources << /Font << /F1 3 0 R >> >> /Contents 12 0 R >>
+endobj
+xref
+0 14
+0000000000 65535 f 
+0000000015 00000 n 
+0000000064 00000 n 
+0000000147 00000 n 
+0000000244 00000 n 
+0000002661 00000 n 
+0000002787 00000 n 
+0000005305 00000 n 
+0000005431 00000 n 
+0000007759 00000 n 
+0000007885 00000 n 
+0000010520 00000 n 
+0000010648 00000 n 
+0000011502 00000 n 
+trailer
+<< /Size 14 /Root 1 0 R >>
+startxref
+11630
+%%EOF

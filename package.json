@@ -1,0 +1,12 @@
+{
+  "name": "icfes-coach-ai-v3",
+  "version": "3.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --test tests/*.test.mjs",
+    "test:engine": "node --test tests/engine.test.mjs",
+    "test:static": "python tests/sql/04_telegram_security.py",
+    "seed": "node tools/generate-seed.mjs"
+  }
+}
