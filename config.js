@@ -5,6 +5,6 @@
 export const CONFIG = {
   supabaseUrl: "https://wznnasszsuxanjafjibi.supabase.co",
   supabaseAnonKey: "sb_publishable_aG0TZq_8YFfoUW1403lzJA_NkExTBoL",
-  telegramBotUsername: "",
+  telegramBotUsername: "icfes_jfl_coach_bot",
   version: "v3",
 };
