@@ -3,8 +3,8 @@
 // Mientras tenga los valores de ejemplo, la app funciona en MODO DEMOSTRACIÓN.
 // NUNCA ponga aquí service_role, TELEGRAM_BOT_TOKEN ni GEMINI_API_KEY.
 export const CONFIG = {
-  supabaseUrl: "https://TU-PROYECTO.supabase.co",
-  supabaseAnonKey: "TU_SUPABASE_ANON_KEY",
+  supabaseUrl: "https://wznnasszsuxanjafjibi.supabase.co",
+  supabaseAnonKey: "sb_publishable_aG0TZq_8YFfoUW1403lzJA_NkExTBoL",
   telegramBotUsername: "",
   version: "v3",
 };
